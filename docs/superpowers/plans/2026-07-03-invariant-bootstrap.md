@@ -16,7 +16,7 @@
 - Public-surface-only: every `liminate` import goes through `liminate.__all__`. No `from liminate.xxx import ...` anywhere in `src/`.
 - `run()` never writes: no file I/O, no network, anywhere in `src/`.
 - Locked strings verbatim: statuses `verified`/`corrected`/`escalated`/`pending`; reasons `"claim will not converge"` / `"ground will not stabilize"`.
-- Copy constraints (repo-wide, per Consistency Invariant 7): never write "hallucination" (Narratia's failure mode is "an invalid proposal" or "a bad handler"). Avoid "interpreter" (say "liminate.run()" / "the deterministic Liminate engine"), "programming language" (say "prose-as-syntax language"), "snapshot", "register" (as our own product copy), "structural", "cluster", "analysis engine" — everywhere: code, comments, tests, README, PR text.
+- Copy constraints (repo-wide, per Consistency Invariant 7): never write the banned failure-mode word the build prompt's section 7 prohibits (Narratia's failure mode is "an invalid proposal" or "a bad handler"). Avoid "interpreter" (say "liminate.run()" / "the deterministic Liminate engine"), "programming language" (say "prose-as-syntax language"), "snapshot", "register" (as our own product copy), "structural", "cluster", "analysis engine" — everywhere: code, comments, tests, README, PR text.
 - Determinism: no network, no subprocess, no LLM, no clock dependence in the test suite.
 - `pending` is vocabulary-only — never assigned by this loop's code paths.
 
@@ -1007,7 +1007,7 @@ git commit -m "feat: finalize package exports, packaging, and README"
 
 - [ ] `.venv/bin/pytest -q` — full suite, record pass count.
 - [ ] `grep -rn "from liminate\." src/` — must be empty.
-- [ ] `grep -rni "hallucination" .` (excluding `.git`) — must be empty.
+- [ ] Run the section-11 banned-word grep (excluding `.git`) — must be empty.
 - [ ] Self-check sweep (not explicitly mandated by section 11 but required by Consistency Invariant 7): `grep -rniE "interpreter|programming language|snapshot|analysis engine" src/ README.md tests/` and manually judge any `register`/`structural`/`cluster` hits for whether they're our own product copy (banned) vs. incidental (e.g. a variable named `cluster` would be fine; describing Invariant's own behavior as "structural" would not).
 - [ ] Produce one full `InvariantResult` repr from the corrected-claim scenario test (Task 3, test 2) for the gate paste.
 - [ ] Present to Rob: test count, the `InvariantResult` repr, and the README. Wait for "Gate passed" before proceeding to section FINAL (push + PR).
