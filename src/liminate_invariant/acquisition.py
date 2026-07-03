@@ -45,6 +45,18 @@ def compose_source(contract: str, values: dict[str, str]) -> str:
     return "\n".join(new_lines)
 
 
+def pack_verb_names(domain_packs: list) -> set[str]:
+    return {sig.word for pack in domain_packs for sig in pack.verbs()}
+
+
+def failure_discriminator(envelope: dict) -> str:
+    # REQUIREMENT_NOT_MET / PROHIBITION_VIOLATED metadata carries no
+    # failure_type key (only PACK_VERB_FAILURE does) -- fall back to the
+    # result status name, which is the finest-grained discriminator
+    # core verbs have.
+    return envelope.get("failure_type", envelope.get("status"))
+
+
 def identify_claims(contract: str, domain_packs: list) -> list[str]:
     domain_packs = list(domain_packs or [])
     # Constructing a Session activates the packs' verb vocabulary as
@@ -52,7 +64,7 @@ def identify_claims(contract: str, domain_packs: list) -> list[str]:
     # lets tokenize() below recognize a pack-supplied verb word as a
     # VERB token instead of UNKNOWN.
     Session(domain_packs=domain_packs)
-    pack_verbs = {sig.word for pack in domain_packs for sig in pack.verbs()}
+    pack_verbs = pack_verb_names(domain_packs)
 
     claims = []
     for line in contract.split("\n"):
