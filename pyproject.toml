@@ -13,6 +13,9 @@ dependencies = [
     "liminate>=0.15.1,<0.16",
 ]
 
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
 [project.urls]
 Homepage = "https://github.com/rmichaelthomas/liminate-invariant"
 
