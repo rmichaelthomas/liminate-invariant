@@ -1,5 +1,3 @@
-import pytest
-
 from liminate_invariant.harness import run
 from liminate_invariant.types import AgentResponse, CycleReport
 
@@ -145,8 +143,3 @@ def test_on_cycle_receives_one_report_per_cycle():
     assert [r.cycle for r in reports] == [1, 2]
     assert reports[0].claim_states == {'require build-status is equal to "green"': "stable-fail"}
     assert reports[1].claim_states == {'require build-status is equal to "green"': "stable-pass"}
-
-
-def test_narratia_not_none_raises_not_implemented():
-    with pytest.raises(NotImplementedError):
-        run(SINGLE_CLAIM_CONTRACT, _agent_always("green"), narratia=object())

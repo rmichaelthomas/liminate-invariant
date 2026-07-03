@@ -39,6 +39,17 @@ result = invariant.run(contract_text, agent)
 
 `simple()` serializes the contract and failure details into a single prompt string for you. It's the fast on-ramp — the structured `AgentTask` / `AgentResponse` interface is the recommended integration, since serializing to a prompt string discards machine-readable failure identity that a real integration can use directly.
 
-## What's next
+## Generating governance
 
-Handler generation (the Narratia layer, which proposes `inherited when` handlers from repeated failures) ships in the next build. This build's `InvariantResult.new_handlers` is always empty — there's nothing for a caller to commit yet.
+Pass `narratia=` to have repeated failures propose durable `inherited when` handlers instead of just failing the same way forever:
+
+```python
+import liminate_invariant as invariant
+
+narratia = invariant.NarratiaReference(complete=lambda prompt: client(prompt))
+result = invariant.run(contract_text, agent, narratia=narratia)
+```
+
+`complete` is any string-in/string-out completion callable wrapped in a lambda — there's zero LLM SDK dependency inside Invariant itself. Every proposal Narratia returns passes a deterministic gate before it can touch a cycle: it's parsed by the same engine that runs your contract, and checked for contradictions against the contract's obligations. Every rejection is recorded, not silently dropped.
+
+Admitted handlers apply in memory for the rest of the run and come back as `InvariantResult.new_handlers` — canonical, attributed `inherited when ... from narratia` text. `run()` still never writes: committing those handlers to your actual contract is yours to do.
