@@ -30,6 +30,7 @@ Invariant is built on [Liminate](https://github.com/rmichaelthomas/liminate), a 
 | | [seshat-app](https://github.com/rmichaelthomas/seshat-app) | Local agent harness. Uses Invariant for post-action environment verification. |
 | | [liminate](https://github.com/rmichaelthomas/liminate) | The language and interpreter. 62 words, deterministic execution, domain packs. |
 | **← this repo** | [**liminate-invariant**](https://github.com/rmichaelthomas/liminate-invariant) | **Semantic verification harness. Deterministic claim-verification correction loop.** |
+| | [liminate-mcp](https://github.com/rmichaelthomas/liminate-mcp) | Authoring MCP server. Helps an agent draft, validate, explain, and test Agreements. |
 
 → [liminate.dev](https://liminate.dev)
 
