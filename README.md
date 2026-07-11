@@ -2,7 +2,7 @@
 
 Verify what AI agents claim, not just what they're allowed to do.
 
-*Part of the Liminate family — trust infrastructure for autonomous AI, built on a [62-word prose-as-syntax language](https://github.com/rmichaelthomas/liminate).*
+*Part of the Liminate family — trust infrastructure for autonomous AI, built on a [61-word prose-as-syntax language](https://github.com/rmichaelthomas/liminate).*
 
 Invariant is a deterministic claim-verification correction harness for AI agents. It hosts an agent behind a callable, runs a Liminate contract against the agent's output each cycle, reads structured failure details off the result stream, feeds them back to the agent, and re-runs until claims verify, stall, or the ground proves unstable. Per-claim status, partial-pass acceptance, and honest escalation — a stall is not the same as flaky ground, and neither is a plain fail — are the point.
 
@@ -28,7 +28,7 @@ Invariant is built on [Liminate](https://github.com/rmichaelthomas/liminate), a 
 | | Repo | What it does |
 |---|---|---|
 | | [seshat-app](https://github.com/rmichaelthomas/seshat-app) | Local agent harness. Uses Invariant for post-action environment verification. |
-| | [liminate](https://github.com/rmichaelthomas/liminate) | The language and interpreter. 62 words, deterministic execution, domain packs. |
+| | [liminate](https://github.com/rmichaelthomas/liminate) | The language and interpreter. 61 words, deterministic execution, domain packs. |
 | **← this repo** | [**liminate-invariant**](https://github.com/rmichaelthomas/liminate-invariant) | **Semantic verification harness. Deterministic claim-verification correction loop.** |
 | | [liminate-mcp](https://github.com/rmichaelthomas/liminate-mcp) | Authoring MCP server. Helps an agent draft, validate, explain, and test Agreements. |
 
